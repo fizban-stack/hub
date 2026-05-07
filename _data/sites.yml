@@ -1,0 +1,70 @@
+- id: portfolio
+  title: "James Wells"
+  subtitle: "Portfolio & Blog"
+  label: "PRIMARY"
+  label_color: "green"
+  url: "https://fizban-stack.github.io"
+  description: >-
+    Personal portfolio of James Wells — IT Security Professional and homelab enthusiast.
+    Projects, blog posts, certifications, homelab docs, and write-ups.
+  tags:
+    - Portfolio
+    - Blog
+    - Projects
+    - Homelab
+  icon: "JW"
+  featured: true
+
+- id: red-team-academy
+  title: "Red Team Academy"
+  subtitle: "Offensive Security Training"
+  label: "OFFSEC"
+  label_color: "red"
+  url: "https://fizban-stack.github.io/red-team-academy"
+  description: >-
+    Structured, self-hosted training platform for offensive security.
+    Labs and notes covering fundamentals through advanced adversary simulation,
+    AD attacks, evasion, exploit development, and C2 frameworks.
+  tags:
+    - Red Team
+    - Pentesting
+    - AD Attacks
+    - Evasion
+  icon: "RTA"
+  featured: false
+
+- id: ad-admin
+  title: "AD Admin KB"
+  subtitle: "Active Directory Knowledge Base"
+  label: "SYSADMIN"
+  label_color: "blue"
+  url: "https://fizban-stack.github.io/ad-admin"
+  description: >-
+    Comprehensive reference for Active Directory and Entra ID administrators.
+    Covers AD fundamentals, user management, GPO, DNS/DHCP, PKI, hybrid identity,
+    PowerShell automation, and security hardening.
+  tags:
+    - Active Directory
+    - Entra ID
+    - PowerShell
+    - Hardening
+  icon: "AD"
+  featured: false
+
+- id: cert-training
+  title: "Cert Study Hub"
+  subtitle: "Certification Study Guides"
+  label: "CERTS"
+  label_color: "purple"
+  url: "https://fizban-stack.github.io/cert-training"
+  description: >-
+    Personal study guides for cybersecurity and networking certifications.
+    Covers OSCP, OSED, OSEP, OSWA, OSWE, GXPN, GREM, GNFA, CCNA, CCIE,
+    WCNA, and more.
+  tags:
+    - OSCP
+    - GXPN
+    - CCNA
+    - CCIE
+  icon: "CERT"
+  featured: false

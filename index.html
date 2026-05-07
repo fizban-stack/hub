@@ -1,0 +1,88 @@
+---
+layout: default
+title: Hub
+description: Central hub for James Wells' cybersecurity labs, knowledge bases, and training platforms.
+---
+
+<div class="hub-hero">
+  <div class="hub-hero-inner">
+    <div class="hub-hero-pre">// wellslabs network</div>
+    <h1 class="hub-hero-title">
+      Cybersecurity <span class="hub-accent">Labs</span> &amp; Knowledge Network
+    </h1>
+    <p class="hub-hero-sub">
+      Self-hosted platforms for offensive security training, system administration,
+      certification study, and security research.
+    </p>
+  </div>
+</div>
+
+{% assign primary_site = site.data.sites | where: "featured", true | first %}
+{% assign other_sites = site.data.sites | where: "featured", false %}
+
+<!-- Primary Site -->
+<section class="hub-section">
+  <div class="hub-section-kicker">// primary</div>
+
+  {% if primary_site %}
+  {% assign featured_external = false %}
+  {% if primary_site.url contains 'http' %}{% assign featured_external = true %}{% endif %}
+  <a href="{{ primary_site.url }}" class="hub-featured-card"
+     {% if featured_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+    <div class="hub-featured-card-inner">
+      <div class="hub-featured-left">
+        <div class="hub-card-label hub-label-{{ primary_site.label_color }}">{{ primary_site.label }}</div>
+        <div class="hub-featured-icon">{{ primary_site.icon }}</div>
+        <h2 class="hub-featured-title">{{ primary_site.title }}</h2>
+        <div class="hub-featured-subtitle">{{ primary_site.subtitle }}</div>
+        <p class="hub-featured-desc">{{ primary_site.description }}</p>
+        <div class="hub-tag-list">
+          {% for tag in primary_site.tags %}
+          <span class="hub-tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="hub-featured-right">
+        <div class="hub-featured-cta">Visit Site &rarr;</div>
+        <div class="hub-featured-url">{{ primary_site.url }}</div>
+      </div>
+    </div>
+  </a>
+  {% endif %}
+</section>
+
+<!-- Other Sites -->
+<section class="hub-section">
+  <div class="hub-section-kicker">// labs &amp; knowledge bases</div>
+
+  <div class="hub-grid">
+    {% for entry in other_sites %}
+    <a href="{{ entry.url }}" class="hub-card hub-card-{{ entry.label_color }}">
+      <div class="hub-card-label hub-label-{{ entry.label_color }}">{{ entry.label }}</div>
+      <div class="hub-card-icon">{{ entry.icon }}</div>
+      <div class="hub-card-title">{{ entry.title }}</div>
+      <div class="hub-card-subtitle">{{ entry.subtitle }}</div>
+      <p class="hub-card-desc">{{ entry.description }}</p>
+      <div class="hub-tag-list">
+        {% for tag in entry.tags %}
+        <span class="hub-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      <div class="hub-card-cta">Open &rarr;</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="hub-section hub-status-section">
+  <div class="hub-section-kicker">// network</div>
+  <div class="hub-status-grid">
+    {% for entry in site.data.sites %}
+    <div class="hub-status-item">
+      <span class="hub-status-dot"></span>
+      <span class="hub-status-name">{{ entry.title }}</span>
+      <span class="hub-status-url">{{ entry.url }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>

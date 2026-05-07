@@ -1,0 +1,31 @@
+title: WellsLabs Hub
+tagline: Cybersecurity Labs & Knowledge Network
+description: >-
+  Central hub for James Wells' self-hosted cybersecurity labs,
+  knowledge bases, and training platforms.
+baseurl: ""
+url: "https://fizban-stack.github.io"
+
+author:
+  name: James Wells
+  email: james@wellslabs.org
+
+social:
+  github: fizban-stack
+  linkedin: james-wells-122170164
+
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - Plans/
+
+permalink: pretty
+
+sass:
+  sass_dir: assets/css
+  style: compressed

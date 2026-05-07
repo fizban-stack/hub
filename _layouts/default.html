@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.tagline }}{% endif %}</title>
+
+  {% seo %}
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ '/assets/css/hub.css' | relative_url }}" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="hub-nav">
+    <div class="hub-nav-inner">
+      <a class="hub-brand" href="{{ '/' | relative_url }}">
+        <span class="hub-brand-bracket">[</span>
+        WellsLabs
+        <span class="hub-brand-bracket">]</span>
+      </a>
+      <div class="hub-nav-links">
+        {% for site_entry in site.data.sites %}
+        {% assign is_external = false %}
+        {% if site_entry.url contains 'http' %}{% assign is_external = true %}{% endif %}
+        <a class="hub-nav-link {% if site_entry.featured %}hub-nav-primary{% endif %}"
+           href="{{ site_entry.url }}"
+           {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+          {{ site_entry.title }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="hub-footer">
+    <div class="hub-footer-inner">
+      <span class="hub-footer-copy">James Wells &mdash; WellsLabs</span>
+      <div class="hub-footer-links">
+        <a href="https://github.com/{{ site.social.github }}/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.social.linkedin }}/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:{{ site.author.email }}">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ '/assets/js/hub.js' | relative_url }}"></script>
+</body>
+</html>
